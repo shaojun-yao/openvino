@@ -10,24 +10,21 @@
 
 namespace ov::op::internal {
 
-// ONNX GroupQueryAttention input position enumeration
-// Matches com.microsoft.GroupQueryAttention spec
 enum class GroupQueryAttentionInputs : int64_t {
-    QUERY = 0,                  // Q or packed QKV
-    KEY = 1,                    // K (optional if Q is packed QKV)
-    VALUE = 2,                  // V (optional if Q is packed QKV)
-    PAST_KEY = 3,               // KV cache key (optional)
-    PAST_VALUE = 4,             // KV cache value (optional)
+    QUERY = 0,                  // Q (mandatory)
+    KEY = 1,                    // K (mandatory)
+    VALUE = 2,                  // V (mandatory)
+    PAST_KEY = 3,               // KV cache key (mandatory)
+    PAST_VALUE = 4,             // KV cache value (mandatory)
     SEQLENS_K = 5,              // Sequence lengths (mandatory)
     TOTAL_SEQUENCE_LENGTH = 6,  // Total sequence length (mandatory)
     COS_CACHE = 7,              // RoPE cos cache (optional, required if do_rotary=1)
     SIN_CACHE = 8,              // RoPE sin cache (optional, required if do_rotary=1)
     POSITION_IDS = 9,           // Position IDs (optional)
     ATTENTION_MASK = 10,        // Attention mask (optional)
-    // Position 11 is reserved (head_sink, not supported)
-    K_SCALE = 12,  // Quantization scale for K (optional, required if kv_cache_bit_width != 0)
-    V_SCALE = 13,  // Quantization scale for V (optional, required if kv_cache_bit_width != 0)
-    // Positions 14-15 are reserved (QK-Norm, not supported)
+    HEAD_SINK = 11,             // head_sink (reserved, not supported)
+    K_SCALE = 12,               // Quantization scale for K (optional, required if kv_cache_bit_width != 0)
+    V_SCALE = 13,               // Quantization scale for V (optional, required if kv_cache_bit_width != 0)
 };
 
 // This is an experimental operation that is implemented in the plugins.
